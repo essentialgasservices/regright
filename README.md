@@ -1,4 +1,4 @@
-# RegRight v1.0.0 — Gas Pressure Regulator Field Reference
+# RegRight v1.0.1 — Gas Pressure Regulator Field Reference
 
 Built for **Essential Gas Services (EGS)**, Burgaw, NC.
 
@@ -14,4 +14,5 @@ Built for **Essential Gas Services (EGS)**, Burgaw, NC.
 ## Cloudflare Workers Setup (after importing repo)
 1. In Cloudflare Dashboard, go to **Workers & Pages → Create → Import a repository** and select `essentialgasservices/regright`.
 2. Click **Deploy** — Cloudflare automatically runs `npm run build` and auto-provisions the `regright-notes` D1 database from `wrangler.jsonc`.
-3. To enable posting/removing shared EGS Field Notes, open the `regright` Worker → **Settings → Variables and Secrets → Add** → choose **Secret**, name it `NOTES_PASSCODE`, enter your EGS team passcode, and click **Deploy**.
+3. Anyone can read and post shared EGS Field Notes without a passcode. Input validation, length limits, and per-IP rate limiting still apply.
+4. Optional admin cleanup: set a Worker secret named `ADMIN_KEY` (or `NOTES_PASSCODE`). Then `DELETE /api/notes/:id` with the `X-Admin-Key` header (or `X-Notes-Passcode`) hides that note. If neither secret is set, deleting is disabled. There is no delete control in the app UI.

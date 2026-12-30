@@ -4,6 +4,7 @@ import type { FieldNote } from "../src/data/types";
 export interface NotesEnv {
   NOTES_DB?: D1Database;
   NOTES_PASSCODE?: string;
+  ADMIN_KEY?: string;
 }
 
 const MAX_BRAND_LEN = 40;
@@ -117,17 +118,24 @@ function getClientIp(request: Request): string {
   );
 }
 
-function checkPasscode(request: Request, env: NotesEnv, bodyPasscode?: string): Response | null {
-  const expected = env.NOTES_PASSCODE?.trim();
-  if (!expected) {
-    return json(
-      { error: "EGS team passcode (NOTES_PASSCODE) is not configured in Cloudflare yet." },
-      503,
-    );
+function checkAdmin(request: Request, env: NotesEnv): Response | null {
+  const secrets = [env.NOTES_PASSCODE, env.ADMIN_KEY]
+    .map((v) => v?.trim() ?? "")
+    .filter((v) => v.length > 0);
+  if (secrets.length === 0) {
+    return json({ error: "Deleting field notes is disabled." }, 403);
   }
-  const supplied = (request.headers.get("X-Notes-Passcode") ?? bodyPasscode ?? "").trim();
-  if (!supplied || !timingSafeEqual(supplied, expected)) {
-    return json({ error: "Invalid EGS team passcode." }, 401);
+  const auth = request.headers.get("Authorization") ?? "";
+  const bearer = auth.startsWith("Bearer ") ? auth.slice(7) : null;
+  const supplied = (
+    request.headers.get("X-Admin-Key") ?? request.headers.get("X-Notes-Passcode") ?? bearer ?? ""
+  ).trim();
+  let matched = false;
+  for (const secret of secrets) {
+    if (supplied && timingSafeEqual(supplied, secret)) matched = true;
+  }
+  if (!matched) {
+    return json({ error: "Admin authorization required." }, 403);
   }
   return null;
 }
@@ -183,7 +191,7 @@ export async function handleNotesRequest(request: Request, env: NotesEnv): Promi
     }
   }
 
-  // POST /api/notes — create a shared note (passcode required)
+  // POST /api/notes — public create
   if (method === "POST" && (url.pathname === "/api/notes" || url.pathname === "/api/notes/")) {
     let body: Record<string, unknown>;
     try {
@@ -191,13 +199,6 @@ export async function handleNotesRequest(request: Request, env: NotesEnv): Promi
     } catch {
       return json({ error: "Invalid JSON body." }, 400);
     }
-
-    const authErr = checkPasscode(
-      request,
-      env,
-      typeof body.passcode === "string" ? body.passcode : undefined,
-    );
-    if (authErr) return authErr;
 
     if (!env.NOTES_DB) {
       return json({ error: "Field Notes database (NOTES_DB) is not bound yet." }, 503);
@@ -266,14 +267,14 @@ export async function handleNotesRequest(request: Request, env: NotesEnv): Promi
     return json({ note }, 201);
   }
 
-  // DELETE /api/notes/:id — hide/delete a bad note (same passcode)
+  // DELETE /api/notes/:id — admin-only cleanup, not exposed in the UI
   if (method === "DELETE" && url.pathname.startsWith("/api/notes/")) {
     const noteId = decodeURIComponent(url.pathname.slice("/api/notes/".length)).trim();
     if (!noteId) {
       return json({ error: "Note ID is required." }, 400);
     }
 
-    const authErr = checkPasscode(request, env);
+    const authErr = checkAdmin(request, env);
     if (authErr) return authErr;
 
     if (SEED_FIELD_NOTES.some((s) => s.id === noteId)) {

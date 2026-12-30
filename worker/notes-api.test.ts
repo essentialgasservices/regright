@@ -98,8 +98,7 @@ describe("Shared EGS Field Notes API", () => {
     assert.ok(data.notes.some((n) => n.id === "seed-maxitrol-surging" && n.author === "Chris (EGS)"));
   });
 
-  it("rejects POST without valid passcode (401) or when secret not configured (503)", async () => {
-    const db = createMockD1();
+  it("creates a field note without a passcode (201) whether or not an admin secret is set", async () => {
     const payload = {
       brandId: "norgas",
       modelId: "norgas-ngr02",
@@ -110,25 +109,112 @@ describe("Shared EGS Field Notes API", () => {
       author: "CS",
     };
 
-    const unconfigured = await handleNotesRequest(
+    for (const extra of [{}, { NOTES_PASSCODE: "admin-secret" }]) {
+      const db = createMockD1();
+      const res = await handleNotesRequest(
+        new Request("https://example.com/api/notes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...payload, finding: "x".repeat(1500), author: "y".repeat(100) }),
+        }),
+        { NOTES_DB: db, ...extra },
+      );
+      assert.equal(res.status, 201);
+      const { note } = (await res.json()) as { note: { finding: string; author: string } };
+      assert.equal(note.finding.length, 1200);
+      assert.equal(note.author.length, 60);
+    }
+  });
+
+  it("rejects invalid input with 400 when no passcode is sent", async () => {
+    const db = createMockD1();
+    const valid = {
+      brandId: "norgas",
+      modelId: "norgas-ngr02",
+      symptomId: "surging",
+      symptomLabel: "Surging",
+      finding: "A valid finding for this test.",
+    };
+    for (const bad of [
+      "{",
+      JSON.stringify({ ...valid, brandId: "bad brand!" }),
+      JSON.stringify({ ...valid, symptomId: "" }),
+      JSON.stringify({ ...valid, symptomLabel: "x" }),
+      JSON.stringify({ ...valid, finding: "hi" }),
+    ]) {
+      const res = await handleNotesRequest(
+        new Request("https://example.com/api/notes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: bad,
+        }),
+        { NOTES_DB: db },
+      );
+      assert.equal(res.status, 400);
+    }
+    const list = await handleNotesRequest(new Request("https://example.com/api/notes"), { NOTES_DB: db });
+    const data = (await list.json()) as { notes: unknown[] };
+    assert.equal(data.notes.length, 1);
+  });
+
+  it("rate limits public POST requests per IP", async () => {
+    const db = createMockD1();
+    const post = (ip: string) =>
+      handleNotesRequest(
+        new Request("https://example.com/api/notes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "CF-Connecting-IP": ip },
+          body: JSON.stringify({
+            brandId: "norgas",
+            modelId: "norgas-ngr02",
+            symptomId: "surging",
+            symptomLabel: "Surging",
+            finding: "Rate limit test finding.",
+          }),
+        }),
+        { NOTES_DB: db },
+      );
+    for (let i = 0; i < 12; i++) {
+      assert.equal((await post("192.0.2.1")).status, 201);
+    }
+    assert.equal((await post("192.0.2.1")).status, 429);
+    assert.equal((await post("192.0.2.2")).status, 201);
+  });
+
+  it("allows DELETE only with a matching configured admin secret", async () => {
+    const db = createMockD1();
+    const create = await handleNotesRequest(
       new Request("https://example.com/api/notes", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-Notes-Passcode": "egs-secret" },
-        body: JSON.stringify(payload),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          brandId: "norgas",
+          modelId: "norgas-ngr02",
+          symptomId: "other",
+          symptomLabel: "Other",
+          finding: "Admin delete test finding.",
+        }),
       }),
       { NOTES_DB: db },
     );
-    assert.equal(unconfigured.status, 503);
+    const { note } = (await create.json()) as { note: { id: string } };
+    const del = (env: Record<string, unknown>, headers: Record<string, string> = {}) =>
+      handleNotesRequest(
+        new Request(`https://example.com/api/notes/${note.id}`, { method: "DELETE", headers }),
+        { NOTES_DB: db, ...env },
+      );
 
-    const wrongCode = await handleNotesRequest(
-      new Request("https://example.com/api/notes", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Notes-Passcode": "wrong" },
-        body: JSON.stringify(payload),
-      }),
-      { NOTES_DB: db, NOTES_PASSCODE: "egs-secret" },
-    );
-    assert.equal(wrongCode.status, 401);
+    assert.equal((await del({})).status, 403);
+    assert.equal((await del({}, { "X-Admin-Key": "anything" })).status, 403);
+    assert.equal((await del({ NOTES_PASSCODE: "  ", ADMIN_KEY: "" }, { "X-Notes-Passcode": "anything" })).status, 403);
+    assert.equal((await del({ NOTES_PASSCODE: "admin-secret" })).status, 403);
+    assert.equal((await del({ ADMIN_KEY: "admin-secret" }, { "X-Admin-Key": "wrong" })).status, 403);
+
+    const list = await handleNotesRequest(new Request("https://example.com/api/notes"), { NOTES_DB: db });
+    const data = (await list.json()) as { notes: { id: string }[] };
+    assert.ok(data.notes.some((n) => n.id === note.id));
+
+    assert.equal((await del({ ADMIN_KEY: "admin-secret" }, { "X-Admin-Key": "admin-secret" })).status, 200);
   });
 
   it("validates required fields and creates, lists, and deletes a field note", async () => {
@@ -139,7 +225,7 @@ describe("Shared EGS Field Notes API", () => {
     const badRes = await handleNotesRequest(
       new Request("https://example.com/api/notes", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-Notes-Passcode": "egs-2026" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           brandId: "norgas",
           symptomId: "surging",
@@ -155,7 +241,7 @@ describe("Shared EGS Field Notes API", () => {
     const createRes = await handleNotesRequest(
       new Request("https://example.com/api/notes", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-Notes-Passcode": "egs-2026" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           brandId: "norgas",
           modelId: "norgas-ngr02",

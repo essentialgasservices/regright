@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { CloudOff, MessageSquarePlus, Trash2, Wrench, X } from "lucide-react";
+import { CloudOff, MessageSquarePlus, Wrench, X } from "lucide-react";
 import { DIAGNOSIS_SYMPTOMS, type FieldNote, type RegulatorModel } from "../data";
-import { deleteFieldNote, submitFieldNote } from "../lib/notes-client";
+import { submitFieldNote } from "../lib/notes-client";
 
 interface FieldNotesListProps {
   notes: FieldNote[];
@@ -15,28 +15,8 @@ export function FieldNotesList({
   notes,
   heading = "EGS Field Notes",
   emptyText = "No EGS field notes logged yet.",
-  onNotesChanged,
   compact = false,
 }: FieldNotesListProps) {
-  const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [deletePasscode, setDeletePasscode] = useState("");
-  const [deleteError, setDeleteError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  async function confirmDelete(noteId: string) {
-    setBusy(true);
-    setDeleteError(null);
-    const res = await deleteFieldNote(noteId, deletePasscode);
-    setBusy(false);
-    if (!res.ok) {
-      setDeleteError(res.error || "Could not remove note.");
-      return;
-    }
-    setDeletingId(null);
-    setDeletePasscode("");
-    onNotesChanged();
-  }
-
   return (
     <section
       data-testid="egs-field-notes-section"
@@ -92,20 +72,6 @@ export function FieldNotesList({
                       </span>
                     )}
                   </div>
-                  {!note.isSeed && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setDeletingId(deletingId === note.id ? null : note.id);
-                        setDeleteError(null);
-                      }}
-                      aria-label="Hide or delete field note"
-                      className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-lg px-2 text-xs font-semibold text-slate-500 hover:bg-red-50 hover:text-red-700"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      Remove
-                    </button>
-                  )}
                 </div>
 
                 <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-800">
@@ -118,31 +84,6 @@ export function FieldNotesList({
                   <span>{dateStr}</span>
                 </div>
 
-                {deletingId === note.id && (
-                  <div className="mt-3 rounded-lg border border-red-200 bg-red-50 p-3">
-                    <p className="text-xs font-semibold text-red-900">
-                      Enter EGS team passcode to hide/delete this note:
-                    </p>
-                    <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-                      <input
-                        type="password"
-                        value={deletePasscode}
-                        onChange={(e) => setDeletePasscode(e.target.value)}
-                        placeholder="EGS team passcode"
-                        className="min-h-[44px] flex-1 rounded-lg border border-red-300 bg-white px-3 text-base text-slate-900"
-                      />
-                      <button
-                        type="button"
-                        disabled={busy || (!note.pendingSync && !deletePasscode.trim())}
-                        onClick={() => confirmDelete(note.id)}
-                        className="min-h-[44px] cursor-pointer rounded-lg bg-red-700 px-4 text-sm font-bold text-white hover:bg-red-800 disabled:opacity-50"
-                      >
-                        {busy ? "Removing..." : "Confirm Remove"}
-                      </button>
-                    </div>
-                    {deleteError && <p className="mt-1.5 text-xs font-semibold text-red-700">{deleteError}</p>}
-                  </div>
-                )}
               </li>
             );
           })}
@@ -163,7 +104,6 @@ export function AddFieldNoteModal({ model, onClose, onSaved }: AddFieldNoteModal
   const [otherSymptom, setOtherSymptom] = useState("");
   const [finding, setFinding] = useState("");
   const [author, setAuthor] = useState("");
-  const [passcode, setPasscode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -190,11 +130,6 @@ export function AddFieldNoteModal({ model, onClose, onSaved }: AddFieldNoteModal
       setError("Please enter what you found or what fixed it (at least 5 characters).");
       return;
     }
-    if (!passcode.trim()) {
-      setError("Enter the EGS team passcode to post a shared note.");
-      return;
-    }
-
     setSubmitting(true);
     const result = await submitFieldNote({
       brandId: model.brandId,
@@ -204,7 +139,6 @@ export function AddFieldNoteModal({ model, onClose, onSaved }: AddFieldNoteModal
       symptomLabel,
       finding: finding.trim(),
       author: author.trim(),
-      passcode: passcode.trim(),
     });
     setSubmitting(false);
 
@@ -303,7 +237,7 @@ export function AddFieldNoteModal({ model, onClose, onSaved }: AddFieldNoteModal
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
             <div>
               <label htmlFor="note-author" className="block text-sm font-bold text-slate-800">
                 Your name or initials <span className="font-normal text-slate-500">(optional)</span>
@@ -319,19 +253,6 @@ export function AddFieldNoteModal({ model, onClose, onSaved }: AddFieldNoteModal
               />
             </div>
 
-            <div>
-              <label htmlFor="note-passcode" className="block text-sm font-bold text-slate-800">
-                EGS team passcode
-              </label>
-              <input
-                id="note-passcode"
-                type="password"
-                value={passcode}
-                onChange={(e) => setPasscode(e.target.value)}
-                placeholder="Required to post"
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-300 px-3 text-base text-slate-900"
-              />
-            </div>
           </div>
 
           {error && (

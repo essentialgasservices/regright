@@ -13,7 +13,6 @@ export interface QueuedNoteSubmission {
   finding: string;
   author: string;
   createdAt: string;
-  passcode: string;
 }
 
 export interface NewNoteInput {
@@ -24,7 +23,6 @@ export interface NewNoteInput {
   symptomLabel: string;
   finding: string;
   author?: string;
-  passcode: string;
 }
 
 function readJson<T>(key: string, fallback: T): T {
@@ -48,7 +46,20 @@ function writeJson(key: string, value: unknown): void {
 }
 
 export function getQueuedNotes(): QueuedNoteSubmission[] {
-  return readJson<QueuedNoteSubmission[]>(QUEUE_KEY, []);
+  const queued = readJson<(QueuedNoteSubmission & { passcode?: string })[]>(QUEUE_KEY, []);
+  if (!Array.isArray(queued)) return [];
+  // Remove credentials saved by v1.0.0 while keeping any notes that still need to sync.
+  if (queued.some((q) => q && typeof q === "object" && "passcode" in q)) {
+    const cleaned = queued.map((q) => {
+      if (!q || typeof q !== "object") return q;
+      const { passcode: _legacy, ...rest } = q;
+      void _legacy;
+      return rest as QueuedNoteSubmission;
+    });
+    writeJson(QUEUE_KEY, cleaned);
+    return cleaned;
+  }
+  return queued;
 }
 
 export function getCachedNotes(): FieldNote[] {
@@ -113,7 +124,7 @@ export async function submitFieldNote(
   };
 
   if (typeof navigator !== "undefined" && navigator.onLine === false) {
-    return enqueueOfflineNote(payload, input.passcode);
+    return enqueueOfflineNote(payload);
   }
 
   try {
@@ -121,7 +132,6 @@ export async function submitFieldNote(
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "X-Notes-Passcode": input.passcode,
       },
       body: JSON.stringify(payload),
     });
@@ -142,17 +152,16 @@ export async function submitFieldNote(
     return { status: "error", error: data.error || "Server error saving note. Try again shortly." };
   } catch {
     // Network unreachable -> queue locally for automatic sync when signal returns
-    return enqueueOfflineNote(payload, input.passcode);
+    return enqueueOfflineNote(payload);
   }
 }
 
 function enqueueOfflineNote(
-  payload: Omit<QueuedNoteSubmission, "localId" | "passcode">,
-  passcode: string,
+  payload: Omit<QueuedNoteSubmission, "localId">,
 ): { status: "queued"; note: FieldNote } {
   const localId = `local-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
   const queued = getQueuedNotes();
-  queued.push({ ...payload, localId, passcode });
+  queued.push({ ...payload, localId });
   writeJson(QUEUE_KEY, queued);
   return {
     status: "queued",
@@ -184,7 +193,6 @@ export async function flushQueuedNotes(): Promise<{ synced: number; remaining: n
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X-Notes-Passcode": item.passcode,
         },
         body: JSON.stringify({
           brandId: item.brandId,
@@ -211,39 +219,6 @@ export async function flushQueuedNotes(): Promise<{ synced: number; remaining: n
 
   writeJson(QUEUE_KEY, remaining);
   return { synced, remaining: remaining.length };
-}
-
-export async function deleteFieldNote(
-  noteId: string,
-  passcode: string,
-): Promise<{ ok: boolean; error?: string }> {
-  // If it's a local pending-sync note, remove straight from queue
-  if (noteId.startsWith("local-")) {
-    const remaining = getQueuedNotes().filter((q) => q.localId !== noteId);
-    writeJson(QUEUE_KEY, remaining);
-    return { ok: true };
-  }
-
-  try {
-    const res = await fetch(`/api/notes/${encodeURIComponent(noteId)}`, {
-      method: "DELETE",
-      headers: {
-        "X-Notes-Passcode": passcode,
-      },
-    });
-    const data = (await res.json().catch(() => ({}))) as { error?: string };
-    if (!res.ok) {
-      return { ok: false, error: data.error || `Delete failed (HTTP ${res.status}).` };
-    }
-    const existing = readJson<FieldNote[]>(CACHE_KEY, []);
-    writeJson(
-      CACHE_KEY,
-      existing.filter((n) => n.id !== noteId),
-    );
-    return { ok: true };
-  } catch {
-    return { ok: false, error: "You need an internet connection to remove a shared note." };
-  }
 }
 
 export function getNotesForModel(notes: FieldNote[], model: RegulatorModel): FieldNote[] {

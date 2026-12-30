@@ -1,7 +1,7 @@
 /* RegRight offline service worker (generated at build time by pwa/sw-plugin.ts). */
 const VERSION = "__VERSION__";
-const PRECACHE = `regright-precache-v1-${VERSION}`;
-const RUNTIME = "regright-runtime-v1";
+const PRECACHE = `regright-precache-v1-0-1-${VERSION}`;
+const RUNTIME = "regright-runtime-v1-0-1";
 const PRECACHE_URLS = __PRECACHE_URLS__;
 
 self.addEventListener("install", (event) => {
@@ -22,7 +22,7 @@ self.addEventListener("activate", (event) => {
           keys
             .filter(
               (k) =>
-                (k.startsWith("regright-precache-v1-") && k !== PRECACHE) ||
+                (k.startsWith("regright-precache-") && k !== PRECACHE) ||
                 (k.startsWith("regright-runtime-") && k !== RUNTIME),
             )
             .map((k) => caches.delete(k)),

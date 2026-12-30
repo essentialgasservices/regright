@@ -1,6 +1,6 @@
 export const EGS_BRAND = {
   appName: "RegRight",
-  version: "1.0.0",
+  version: "1.0.1",
   companyName: "Essential Gas Services",
   shortCompany: "EGS",
   phoneDisplay: "(910) 300-6208",
