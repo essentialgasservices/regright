@@ -1,0 +1,22 @@
+// Cloudflare Workers deploy: serves static assets from ./dist plus /api/notes backed by D1.
+// D1 auto-provisions on `wrangler dev` and `wrangler deploy` (Wrangler >= 4.45.0).
+{
+  "name": "regright",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "NOTES_DB",
+      "database_name": "regright-notes"
+    }
+  ]
+}
