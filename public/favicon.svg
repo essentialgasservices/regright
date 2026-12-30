@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" rx="108" fill="#0a1f44"/>
-  <rect x="24" y="24" width="464" height="464" rx="90" fill="none" stroke="#e8820c" stroke-width="14"/>
-  <!-- Stylized gas regulator & pressure gauge emblem -->
-  <rect x="82" y="286" width="348" height="64" rx="14" fill="#cbd5e1"/>
-  <rect x="64" y="272" width="38" height="92" rx="8" fill="#94a3b8"/>
-  <rect x="410" y="272" width="38" height="92" rx="8" fill="#94a3b8"/>
-  <!-- Diaphragm bell housing -->
-  <path d="M138 286 C138 190 374 190 374 286 Z" fill="#f8fafc" stroke="#e8820c" stroke-width="14"/>
-  <!-- Spring tower -->
-  <rect x="216" y="106" width="80" height="86" rx="14" fill="#e8820c"/>
-  <rect x="234" y="84" width="44" height="28" rx="8" fill="#fbbf24"/>
-  <!-- Pressure needle gauge inside bell -->
-  <circle cx="256" cy="248" r="34" fill="#0a1f44"/>
-  <path d="M256 248 L278 228" stroke="#e8820c" stroke-width="9" stroke-linecap="round"/>
-  <circle cx="256" cy="248" r="8" fill="#f8fafc"/>
-  <!-- EGS bar -->
-  <text x="256" y="424" text-anchor="middle" font-family="Georgia, serif" font-size="68" font-weight="700" fill="#ffffff" letter-spacing="2">RR</text>
+  <g transform="translate(18,15) scale(0.93)">
+    <circle cx="256" cy="214" r="146" fill="#ffffff" stroke="#e8820c" stroke-width="22"/>
+    <line x1="172.9" y1="262.0" x2="150.3" y2="275.0" stroke="#0a1f44" stroke-width="11" stroke-linecap="round"/>
+    <line x1="151.0" y1="214.0" x2="134.0" y2="214.0" stroke="#0a1f44" stroke-width="11" stroke-linecap="round"/>
+    <line x1="172.9" y1="166.0" x2="150.3" y2="153.0" stroke="#0a1f44" stroke-width="11" stroke-linecap="round"/>
+    <line x1="203.5" y1="123.1" x2="195.0" y2="108.3" stroke="#0a1f44" stroke-width="11" stroke-linecap="round"/>
+    <line x1="256.0" y1="118.0" x2="256.0" y2="92.0" stroke="#0a1f44" stroke-width="11" stroke-linecap="round"/>
+    <line x1="308.5" y1="123.1" x2="317.0" y2="108.3" stroke="#0a1f44" stroke-width="11" stroke-linecap="round"/>
+    <line x1="339.1" y1="166.0" x2="361.7" y2="153.0" stroke="#0a1f44" stroke-width="11" stroke-linecap="round"/>
+    <line x1="361.0" y1="214.0" x2="378.0" y2="214.0" stroke="#0a1f44" stroke-width="11" stroke-linecap="round"/>
+    <line x1="339.1" y1="262.0" x2="361.7" y2="275.0" stroke="#0a1f44" stroke-width="11" stroke-linecap="round"/>
+    <path d="M239 224 L326 139 Q333 134 331 144 L273 239 Z" fill="#e8820c"/>
+    <circle cx="256" cy="231" r="22" fill="#0a1f44"/>
+    <circle cx="256" cy="231" r="8" fill="#ffffff"/>
+    <text x="256" y="443" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="800" fill="#ffffff" letter-spacing="3">EGS</text>
+  </g>
 </svg>

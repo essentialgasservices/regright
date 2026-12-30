@@ -6,12 +6,11 @@ export const PF_BRAND: BrandInfo = {
   shortName: "P. Fiorentini",
   priority: 7,
   tagline: "Governor PFG300 OPD balanced-plug line pressure regulators with integral inlet filter, 500:1 turndown, and bubble-tight lockup.",
-  catalogUrl: "https://www.fiorentini.com/en/products/governor/",
-  catalogLabel: "Pietro Fiorentini Governor Catalog",
+  catalogUrl: "https://www.fiorentini.com/en/solutions/products/gas-products/low-pressure-gas-regulators-and-governors/governors-usa-only/pfg300-over-pressure-device/",
+  catalogLabel: "Pietro Fiorentini — PFG300 OPD Photos & Product Page",
 };
 
 const PF_SRC = "https://www.fiorentini.com/wp-content/uploads/2021/03/Governor-PFG300OVER-PRESSURE-DEVICE-OPD-MODEL_technicalbrochure_USA_revA-1.pdf";
-const PF_CAT = "https://www.fiorentini.com/en/products/governor/";
 
 const PF_SPRINGS = [
   { color: "Green", colorHex: "#16a34a", range: '2″ – 5.1″ w.c.', minWc: 2, maxWc: 5.1, notes: "CSA certified" },
@@ -35,7 +34,6 @@ export const PF_MODELS: RegulatorModel[] = [
     designType: "Balanced-valve",
     gasTypes: ["NG", "LP"],
     stages: ["line", "appliance"],
-    svgFamily: "governor-opd",
     inletPressureLabel: '7″ w.c. – 10 psig (CSA approved; 80 psig emergency inlet)',
     minInletPsig: 0.25,
     maxInletPsig: 10,
@@ -62,8 +60,8 @@ export const PF_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "Pietro Fiorentini Governor PFG300 OPD USA Brochure",
     sourceUrl: PF_SRC,
-    catalogUrl: PF_CAT,
-    catalogLabel: "Pietro Fiorentini — Governor Photos & Catalog",
+    catalogUrl: "https://www.fiorentini.com/en/solutions/products/gas-products/low-pressure-gas-regulators-and-governors/governors-usa-only/pfg300-over-pressure-device/",
+    catalogLabel: "Pietro Fiorentini — PFG300 OPD Photos & Product Page",
   },
   {
     id: "pf-pfg300-hc",
@@ -76,7 +74,6 @@ export const PF_MODELS: RegulatorModel[] = [
     designType: "Balanced-valve",
     gasTypes: ["NG", "LP"],
     stages: ["line"],
-    svgFamily: "governor-opd",
     inletPressureLabel: '7″ w.c. – 10 psig (CSA approved; 80 psig emergency inlet)',
     minInletPsig: 0.25,
     maxInletPsig: 10,
@@ -104,7 +101,7 @@ export const PF_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "Pietro Fiorentini Governor PFG300 OPD USA Brochure",
     sourceUrl: PF_SRC,
-    catalogUrl: PF_CAT,
-    catalogLabel: "Pietro Fiorentini — Governor Photos & Catalog",
+    catalogUrl: "https://www.fiorentini.com/en/solutions/products/gas-products/low-pressure-gas-regulators-and-governors/governors-usa-only/pfg300-over-pressure-device/",
+    catalogLabel: "Pietro Fiorentini — PFG300 OPD Photos & Product Page",
   },
 ];

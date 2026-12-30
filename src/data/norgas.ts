@@ -6,8 +6,8 @@ export const NORGAS_BRAND: BrandInfo = {
   shortName: "Norgas",
   priority: 1,
   tagline: "Primary EGS brand — lever-acting N5 line regulators through NGR02–NGR08 & NGRB commercial/industrial models.",
-  catalogUrl: "https://norgascontrols.com/products/gas-regulators/line-and-service-regulators/",
-  catalogLabel: "Norgas Controls Line & Service Catalog",
+  catalogUrl: "https://www.norgas.com/category/gas-regulators",
+  catalogLabel: "Norgas — Regulator Photos & Catalog",
 };
 
 const N5_SPRINGS = [
@@ -20,7 +20,6 @@ const N5_SPRINGS = [
 ];
 
 const N5_SRC = "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Norgas-N5-Series.pdf";
-const N5_CAT = "https://processvalve.com/product-category/norgas/regulators/";
 
 export const NORGAS_MODELS: RegulatorModel[] = [
   {
@@ -34,7 +33,6 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     designType: "Lever-acting",
     gasTypes: ["NG", "LP"],
     stages: ["line", "appliance"],
-    svgFamily: "lever-line",
     inletPressureLabel: "0.5 – 15 psig (2 psig CSA; 10 psig max w/ vent limiter)",
     minInletPsig: 0.5,
     maxInletPsig: 15,
@@ -68,8 +66,8 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "NMT N5Lit-2025v02 Spec Sheet",
     sourceUrl: N5_SRC,
-    catalogUrl: N5_CAT,
-    catalogLabel: "Process Valve — Norgas Regulator Catalog & Photos",
+    catalogUrl: "https://www.norgas.com/product/n5-series",
+    catalogLabel: "Norgas — N5 Series Photos & Product Page",
   },
   {
     id: "norgas-n5b",
@@ -82,7 +80,6 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     designType: "Lever-acting",
     gasTypes: ["NG", "LP"],
     stages: ["line", "appliance"],
-    svgFamily: "lever-line",
     inletPressureLabel: "0.5 – 15 psig (2 psig CSA; 10 psig max w/ vent limiter)",
     minInletPsig: 0.5,
     maxInletPsig: 15,
@@ -115,8 +112,8 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "NMT N5Lit-2025v02 Spec Sheet",
     sourceUrl: N5_SRC,
-    catalogUrl: N5_CAT,
-    catalogLabel: "Process Valve — Norgas Regulator Catalog & Photos",
+    catalogUrl: "https://www.norgas.com/product/n5-series",
+    catalogLabel: "Norgas — N5 Series Photos & Product Page",
   },
   {
     id: "norgas-n5c",
@@ -129,7 +126,6 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     designType: "Lever-acting",
     gasTypes: ["NG", "LP"],
     stages: ["line"],
-    svgFamily: "lever-line",
     inletPressureLabel: "0.5 – 15 psig (2 psig CSA; 10 psig max w/ vent limiter)",
     minInletPsig: 0.5,
     maxInletPsig: 15,
@@ -160,8 +156,8 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "NMT N5Lit-2025v02 Spec Sheet",
     sourceUrl: N5_SRC,
-    catalogUrl: N5_CAT,
-    catalogLabel: "Process Valve — Norgas Regulator Catalog & Photos",
+    catalogUrl: "https://www.norgas.com/product/n5-series",
+    catalogLabel: "Norgas — N5 Series Photos & Product Page",
   },
   {
     id: "norgas-n5d",
@@ -174,7 +170,6 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     designType: "Lever-acting",
     gasTypes: ["NG", "LP"],
     stages: ["line"],
-    svgFamily: "lever-line",
     inletPressureLabel: "0.5 – 15 psig (2 psig CSA; 10 psig max w/ vent limiter)",
     minInletPsig: 0.5,
     maxInletPsig: 15,
@@ -204,8 +199,8 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "NMT N5Lit-2025v02 Spec Sheet",
     sourceUrl: N5_SRC,
-    catalogUrl: N5_CAT,
-    catalogLabel: "Process Valve — Norgas Regulator Catalog & Photos",
+    catalogUrl: "https://www.norgas.com/product/n5-series",
+    catalogLabel: "Norgas — N5 Series Photos & Product Page",
   },
   {
     id: "norgas-ngr02",
@@ -218,7 +213,6 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     designType: "Direct-acting",
     gasTypes: ["NG", "LP"],
     stages: ["service", "line", "second-stage"],
-    svgFamily: "service-bell",
     inletPressureLabel: "0.5 – 125 psig (varies by orifice: 10 to 125 psig)",
     minInletPsig: 0.5,
     maxInletPsig: 125,
@@ -265,8 +259,8 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "NMT NGR02Lit-2025v03 Spec Sheet",
     sourceUrl: "https://cdn.prod.website-files.com/664ce8963e85b2193867f196/67a662485aaed81ccb934fea_NGR02Lit-2025v03.pdf",
-    catalogUrl: "https://norgascontrols.com/products/gas-regulators/line-and-service-regulators/",
-    catalogLabel: "Norgas Controls — Line & Service Regulators",
+    catalogUrl: "https://www.norgas.com/product/ngr02",
+    catalogLabel: "Norgas — NGR02 Photos & Product Page",
   },
   {
     id: "norgas-ngr04",
@@ -279,7 +273,6 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     designType: "Direct-acting",
     gasTypes: ["NG", "LP"],
     stages: ["service", "line"],
-    svgFamily: "service-bell",
     inletPressureLabel: "1 – 125 psig (10 to 125 psig per orifice)",
     minInletPsig: 1,
     maxInletPsig: 125,
@@ -328,8 +321,8 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "Norgas NMT NGR04-2020 Spec Sheet",
     sourceUrl: "https://norgascontrols.com/wp-content/uploads/2021/09/Norgas-NMT-NGR04-2020_optimize.pdf",
-    catalogUrl: "https://norgascontrols.com/products/gas-regulators/line-and-service-regulators/",
-    catalogLabel: "Norgas Controls — Line & Service Regulators",
+    catalogUrl: "https://www.norgas.com/product/ngr04",
+    catalogLabel: "Norgas — NGR04 Photos & Product Page",
   },
   {
     id: "norgas-ngr06",
@@ -342,7 +335,6 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     designType: "Direct-acting",
     gasTypes: ["NG", "LP"],
     stages: ["service", "line"],
-    svgFamily: "service-bell",
     inletPressureLabel: "1 – 125 psig (25 to 125 psig per orifice)",
     minInletPsig: 1,
     maxInletPsig: 125,
@@ -383,8 +375,8 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "Norgas NGR06-2020001 Spec Sheet",
     sourceUrl: "https://cdn.shopify.com/s/files/1/1467/2928/files/NGR06-2020001_2020.pdf?v=1603917613",
-    catalogUrl: "https://norgascontrols.com/products/gas-regulators/line-and-service-regulators/",
-    catalogLabel: "Norgas Controls — Line & Service Regulators",
+    catalogUrl: "https://www.norgas.com/product/ngr06",
+    catalogLabel: "Norgas — NGR06 Photos & Product Page",
   },
   {
     id: "norgas-ngr08",
@@ -397,7 +389,6 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     designType: "Direct-acting",
     gasTypes: ["NG", "LP"],
     stages: ["service", "line"],
-    svgFamily: "service-bell",
     inletPressureLabel: "1 – 125 psig (25 to 125 psig per orifice)",
     minInletPsig: 1,
     maxInletPsig: 125,
@@ -440,8 +431,8 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "Norgas NGR08-2020001 Spec Sheet",
     sourceUrl: "https://cdn.shopify.com/s/files/1/1467/2928/files/NGR08-2020001_2020.pdf?v=1603917613",
-    catalogUrl: "https://norgascontrols.com/products/gas-regulators/line-and-service-regulators/",
-    catalogLabel: "Norgas Controls — Line & Service Regulators",
+    catalogUrl: "https://www.norgas.com/product/ngr08",
+    catalogLabel: "Norgas — NGR08 Photos & Product Page",
   },
   {
     id: "norgas-ngrb",
@@ -454,7 +445,6 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     designType: "Balanced-valve",
     gasTypes: ["NG", "LP"],
     stages: ["service", "high-pressure"],
-    svgFamily: "flanged-balanced",
     inletPressureLabel: "1 – 145 psig",
     minInletPsig: 1,
     maxInletPsig: 145,
@@ -489,7 +479,7 @@ export const NORGAS_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "NMT NGRBLit-2025v03 Spec Sheet",
     sourceUrl: "https://cdn.prod.website-files.com/664ce8963e85b2193867f196/67c083a67b2bc6c0138dbb91_NGRBLit-2025v03.pdf",
-    catalogUrl: "https://processvalve.com/product/ngrb-gas-pressure-regulator/",
-    catalogLabel: "Process Valve — NGRB Photos & Specs",
+    catalogUrl: "https://www.norgas.com/product/ngrb2",
+    catalogLabel: "Norgas — NGRB Series Photos & Product Page",
   },
 ];

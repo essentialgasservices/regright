@@ -1,6 +1,6 @@
 {
   "name": "regright",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "RegRight — Gas Pressure Regulator Reference, Cross-Reference, Field Diagnosis & Shared EGS Field Notes. Essential Gas Services (Burgaw, NC).",
   "private": true,
   "type": "module",

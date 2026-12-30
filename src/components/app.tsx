@@ -39,13 +39,15 @@ import {
 import { FieldNotesList } from "./field-notes-section";
 import { InstallButton } from "./install-button";
 import { ModelDetail } from "./model-detail";
-import { RegulatorSvg } from "./regulator-svg";
+import { ModelIdentification, ModelPhoto, SeePhotos } from "./model-identity";
 
 type TabId = "browse" | "finder" | "crossref" | "diagnosis";
 
 export function App() {
   const [activeTab, setActiveTab] = useState<TabId>("browse");
-  const [selectedModel, setSelectedModel] = useState<RegulatorModel | null>(null);
+  const [selectedModel, setSelectedModel] = useState<RegulatorModel | null>(
+    null,
+  );
 
   // Browse filters
   const [brandId, setBrandId] = useState<string>("ALL");
@@ -62,17 +64,24 @@ export function App() {
   const [finderOutlet, setFinderOutlet] = useState("7");
   const [finderOutletUnit, setFinderOutletUnit] = useState<"wc" | "psig">("wc");
   const [finderLoad, setFinderLoad] = useState("400000");
-  const [finderLoadUnit, setFinderLoadUnit] = useState<"btuhr" | "cfh">("btuhr");
+  const [finderLoadUnit, setFinderLoadUnit] = useState<"btuhr" | "cfh">(
+    "btuhr",
+  );
 
   // Cross-reference tab
-  const [crossRefModelId, setCrossRefModelId] = useState<string>("norgas-ngr02");
+  const [crossRefModelId, setCrossRefModelId] =
+    useState<string>("norgas-ngr02");
 
   // Diagnosis tab
-  const [selectedSymptomId, setSelectedSymptomId] = useState<string>(DIAGNOSIS_SYMPTOMS[0]!.id);
+  const [selectedSymptomId, setSelectedSymptomId] = useState<string>(
+    DIAGNOSIS_SYMPTOMS[0]!.id,
+  );
 
   // Shared EGS Field Notes state
   const [notes, setNotes] = useState<FieldNote[]>(() => getCachedNotes());
-  const [pendingCount, setPendingCount] = useState<number>(() => getQueuedNotes().length);
+  const [pendingCount, setPendingCount] = useState<number>(
+    () => getQueuedNotes().length,
+  );
   const [shareCopied, setShareCopied] = useState(false);
 
   const refreshNotes = useCallback(async () => {
@@ -127,7 +136,14 @@ export function App() {
       loadValue,
       loadUnit: finderLoadUnit,
     });
-  }, [finderGas, finderInlet, finderOutlet, finderOutletUnit, finderLoad, finderLoadUnit]);
+  }, [
+    finderGas,
+    finderInlet,
+    finderOutlet,
+    finderOutletUnit,
+    finderLoad,
+    finderLoadUnit,
+  ]);
 
   const crossRefSource = useMemo(
     () => ALL_MODELS.find((m) => m.id === crossRefModelId) ?? ALL_MODELS[0]!,
@@ -139,7 +155,9 @@ export function App() {
   );
 
   const activeSymptom = useMemo(
-    () => DIAGNOSIS_SYMPTOMS.find((s) => s.id === selectedSymptomId) ?? DIAGNOSIS_SYMPTOMS[0]!,
+    () =>
+      DIAGNOSIS_SYMPTOMS.find((s) => s.id === selectedSymptomId) ??
+      DIAGNOSIS_SYMPTOMS[0]!,
     [selectedSymptomId],
   );
   const symptomNotes = useMemo(
@@ -153,7 +171,10 @@ export function App() {
       text: "Gas pressure regulator specs, spring charts, orifice capacities, cross-reference & field diagnosis by Essential Gas Services.",
       url: window.location.href,
     };
-    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+    if (
+      typeof navigator !== "undefined" &&
+      typeof navigator.share === "function"
+    ) {
       try {
         await navigator.share(shareData);
         return;
@@ -204,7 +225,9 @@ export function App() {
                   EGS
                 </span>
               </div>
-              <p className="text-xs text-slate-300">Gas Regulator Field Reference</p>
+              <p className="text-xs text-slate-300">
+                Gas Regulator Field Reference
+              </p>
             </div>
           </button>
 
@@ -217,7 +240,10 @@ export function App() {
               className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20"
             >
               {shareCopied ? (
-                <Check className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+                <Check
+                  className="h-4 w-4 text-emerald-300"
+                  aria-hidden="true"
+                />
               ) : (
                 <Share2 className="h-4 w-4" aria-hidden="true" />
               )}
@@ -236,7 +262,10 @@ export function App() {
         </div>
 
         {/* Navigation tabs */}
-        <nav aria-label="Main sections" className="border-t border-white/10 bg-[#081938]">
+        <nav
+          aria-label="Main sections"
+          className="border-t border-white/10 bg-[#081938]"
+        >
           <div className="mx-auto grid max-w-6xl grid-cols-4 gap-1 px-2 py-1.5 sm:px-6">
             {(
               [
@@ -272,7 +301,8 @@ export function App() {
       {pendingCount > 0 && (
         <div className="border-b border-amber-300 bg-amber-100 px-4 py-2 text-center text-xs font-semibold text-amber-950">
           <CloudOff className="mr-1.5 inline h-3.5 w-3.5" aria-hidden="true" />
-          {pendingCount} EGS field {pendingCount === 1 ? "note" : "notes"} queued offline — will sync automatically when signal returns.
+          {pendingCount} EGS field {pendingCount === 1 ? "note" : "notes"}{" "}
+          queued offline — will sync automatically when signal returns.
         </div>
       )}
 
@@ -318,13 +348,18 @@ export function App() {
               {showFilters && (
                 <div className="mt-3 grid grid-cols-1 gap-3 border-t border-slate-100 pt-3 sm:grid-cols-2 lg:grid-cols-4">
                   <div>
-                    <label htmlFor="f-gas" className="block text-xs font-bold uppercase text-slate-500">
+                    <label
+                      htmlFor="f-gas"
+                      className="block text-xs font-bold uppercase text-slate-500"
+                    >
                       Gas Type
                     </label>
                     <select
                       id="f-gas"
                       value={gasFilter}
-                      onChange={(e) => setGasFilter(e.target.value as GasType | "ALL")}
+                      onChange={(e) =>
+                        setGasFilter(e.target.value as GasType | "ALL")
+                      }
                       className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3 text-base"
                     >
                       <option value="ALL">All Gases (NG &amp; LP)</option>
@@ -333,25 +368,35 @@ export function App() {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="f-stage" className="block text-xs font-bold uppercase text-slate-500">
+                    <label
+                      htmlFor="f-stage"
+                      className="block text-xs font-bold uppercase text-slate-500"
+                    >
                       Stage / Role
                     </label>
                     <select
                       id="f-stage"
                       value={stageFilter}
-                      onChange={(e) => setStageFilter(e.target.value as RegulatorStage | "ALL")}
+                      onChange={(e) =>
+                        setStageFilter(e.target.value as RegulatorStage | "ALL")
+                      }
                       className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3 text-base"
                     >
                       <option value="ALL">All Stages</option>
-                      {(Object.keys(STAGE_LABELS) as RegulatorStage[]).map((k) => (
-                        <option key={k} value={k}>
-                          {STAGE_LABELS[k]}
-                        </option>
-                      ))}
+                      {(Object.keys(STAGE_LABELS) as RegulatorStage[]).map(
+                        (k) => (
+                          <option key={k} value={k}>
+                            {STAGE_LABELS[k]}
+                          </option>
+                        ),
+                      )}
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="f-inlet" className="block text-xs font-bold uppercase text-slate-500">
+                    <label
+                      htmlFor="f-inlet"
+                      className="block text-xs font-bold uppercase text-slate-500"
+                    >
                       Inlet Pressure (psig)
                     </label>
                     <input
@@ -366,7 +411,10 @@ export function App() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="f-outlet" className="block text-xs font-bold uppercase text-slate-500">
+                    <label
+                      htmlFor="f-outlet"
+                      className="block text-xs font-bold uppercase text-slate-500"
+                    >
                       Needed Outlet (in. w.c.)
                     </label>
                     <input
@@ -384,7 +432,11 @@ export function App() {
               )}
 
               {/* Brand chips */}
-              <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Filter by brand">
+              <div
+                className="mt-3 flex flex-wrap gap-1.5"
+                role="group"
+                aria-label="Filter by brand"
+              >
                 <button
                   type="button"
                   onClick={() => setBrandId("ALL")}
@@ -397,7 +449,9 @@ export function App() {
                   All Brands ({ALL_MODELS.length})
                 </button>
                 {BRANDS.map((b) => {
-                  const count = ALL_MODELS.filter((m) => m.brandId === b.id).length;
+                  const count = ALL_MODELS.filter(
+                    (m) => m.brandId === b.id,
+                  ).length;
                   const active = brandId === b.id;
                   return (
                     <button
@@ -421,9 +475,15 @@ export function App() {
             {/* Results count */}
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
               <span>
-                Showing <strong>{filteredModels.length}</strong> of {ALL_MODELS.length} verified regulator models
+                Showing <strong>{filteredModels.length}</strong> of{" "}
+                {ALL_MODELS.length} verified regulator models
               </span>
-              {(brandId !== "ALL" || query || gasFilter !== "ALL" || stageFilter !== "ALL" || inletFilter || outletFilter) && (
+              {(brandId !== "ALL" ||
+                query ||
+                gasFilter !== "ALL" ||
+                stageFilter !== "ALL" ||
+                inletFilter ||
+                outletFilter) && (
                 <button
                   type="button"
                   onClick={() => {
@@ -444,9 +504,12 @@ export function App() {
             {/* Model cards grid */}
             {filteredModels.length === 0 ? (
               <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
-                <p className="text-base font-bold text-[#0a1f44]">No regulator models match those filters.</p>
+                <p className="text-base font-bold text-[#0a1f44]">
+                  No regulator models match those filters.
+                </p>
                 <p className="mt-1 text-sm text-slate-600">
-                  Try clearing the inlet/outlet filter or searching by a shorter model number.
+                  Try clearing the inlet/outlet filter or searching by a shorter
+                  model number.
                 </p>
               </div>
             ) : (
@@ -454,66 +517,59 @@ export function App() {
                 {filteredModels.map((model) => {
                   const modelNotes = getNotesForModel(notes, model);
                   return (
-                    <button
+                    <article
                       key={model.id}
-                      type="button"
                       data-testid={`model-card-${model.id}`}
-                      onClick={() => openModel(model)}
-                      className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-xs transition hover:border-[#e8820c] hover:shadow-md"
+                      className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-t-4 border-slate-200 border-t-[#0a1f44] bg-white text-left shadow-xs transition hover:border-[#e8820c] hover:shadow-md"
                     >
-                      <div className="p-3 pb-0">
-                        <RegulatorSvg
-                          family={model.svgFamily}
-                          accent={model.svgAccent}
-                          label={`${model.brandName} ${model.name}`}
-                          className="h-28 w-full"
-                        />
-                      </div>
                       <div className="flex flex-1 flex-col p-4">
-                        <div className="flex flex-wrap items-center justify-between gap-1.5">
-                          <span className="text-xs font-bold uppercase tracking-wide text-[#e8820c]">
-                            {model.brandName}
-                          </span>
-                          <div className="flex items-center gap-1">
-                            {model.gasTypes.map((g) => (
-                              <span
-                                key={g}
-                                className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-700"
-                              >
-                                {g}
+                        <button
+                          type="button"
+                          data-testid={`open-model-${model.id}`}
+                          onClick={() => openModel(model)}
+                          className="flex flex-1 cursor-pointer flex-col rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8820c]"
+                        >
+                          <ModelIdentification model={model} />
+                          <dl className="mt-3 space-y-1 text-xs text-slate-700">
+                            <div>
+                              <span className="font-bold text-slate-500">
+                                Inlet:{" "}
                               </span>
-                            ))}
-                          </div>
+                              {model.inletPressureLabel}
+                            </div>
+                            <div>
+                              <span className="font-bold text-slate-500">
+                                Outlet:{" "}
+                              </span>
+                              {model.outletPressureLabel}
+                            </div>
+                            <div>
+                              <span className="font-bold text-slate-500">
+                                Conn:{" "}
+                              </span>
+                              {model.connections}
+                            </div>
+                          </dl>
+                          {modelNotes.length > 0 && (
+                            <div className="mt-3 inline-flex items-center gap-1.5 self-start rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-950">
+                              <Wrench
+                                className="h-3 w-3 text-[#e8820c]"
+                                aria-hidden="true"
+                              />
+                              {modelNotes.length} EGS Field{" "}
+                              {modelNotes.length === 1 ? "Note" : "Notes"}
+                            </div>
+                          )}
+                          <span className="mt-3 text-sm font-bold text-[#0a1f44] underline underline-offset-2">
+                            View specs
+                          </span>
+                        </button>
+                        <ModelPhoto model={model} />
+                        <div className="mt-3 flex [&>a]:w-full">
+                          <SeePhotos model={model} />
                         </div>
-
-                        <h2 className="mt-1 font-display text-lg font-bold text-[#0a1f44] group-hover:text-[#e8820c]">
-                          {model.name}
-                        </h2>
-                        <p className="text-xs font-medium text-slate-500">{model.family}</p>
-
-                        <dl className="mt-3 space-y-1 text-xs text-slate-700">
-                          <div>
-                            <span className="font-bold text-slate-500">Inlet: </span>
-                            {model.inletPressureLabel}
-                          </div>
-                          <div>
-                            <span className="font-bold text-slate-500">Outlet: </span>
-                            {model.outletPressureLabel}
-                          </div>
-                          <div>
-                            <span className="font-bold text-slate-500">Conn: </span>
-                            {model.connections}
-                          </div>
-                        </dl>
-
-                        {modelNotes.length > 0 && (
-                          <div className="mt-3 inline-flex items-center gap-1.5 self-start rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-950">
-                            <Wrench className="h-3 w-3 text-[#e8820c]" aria-hidden="true" />
-                            {modelNotes.length} EGS Field {modelNotes.length === 1 ? "Note" : "Notes"}
-                          </div>
-                        )}
                       </div>
-                    </button>
+                    </article>
                   );
                 })}
               </div>
@@ -526,12 +582,17 @@ export function App() {
                 Find a Regulator Helper
               </h2>
               <p className="mt-1 text-sm text-slate-600">
-                Enter your job&apos;s gas type, inlet pressure, needed outlet pressure, and total load to shortlist matching models, springs, and orifices.
+                Enter your job&apos;s gas type, inlet pressure, needed outlet
+                pressure, and total load to shortlist matching models, springs,
+                and orifices.
               </p>
 
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div>
-                  <label htmlFor="finder-gas" className="block text-xs font-bold uppercase text-slate-600">
+                  <label
+                    htmlFor="finder-gas"
+                    className="block text-xs font-bold uppercase text-slate-600"
+                  >
                     Gas Type
                   </label>
                   <select
@@ -546,7 +607,10 @@ export function App() {
                 </div>
 
                 <div>
-                  <label htmlFor="finder-inlet" className="block text-xs font-bold uppercase text-slate-600">
+                  <label
+                    htmlFor="finder-inlet"
+                    className="block text-xs font-bold uppercase text-slate-600"
+                  >
                     Inlet Pressure (psig)
                   </label>
                   <input
@@ -561,7 +625,10 @@ export function App() {
                 </div>
 
                 <div>
-                  <label htmlFor="finder-outlet" className="block text-xs font-bold uppercase text-slate-600">
+                  <label
+                    htmlFor="finder-outlet"
+                    className="block text-xs font-bold uppercase text-slate-600"
+                  >
                     Needed Outlet Pressure
                   </label>
                   <div className="mt-1 flex gap-1.5">
@@ -577,7 +644,9 @@ export function App() {
                     <select
                       aria-label="Outlet pressure unit"
                       value={finderOutletUnit}
-                      onChange={(e) => setFinderOutletUnit(e.target.value as "wc" | "psig")}
+                      onChange={(e) =>
+                        setFinderOutletUnit(e.target.value as "wc" | "psig")
+                      }
                       className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-2.5 text-base"
                     >
                       <option value="wc">in. w.c.</option>
@@ -587,7 +656,10 @@ export function App() {
                 </div>
 
                 <div>
-                  <label htmlFor="finder-load" className="block text-xs font-bold uppercase text-slate-600">
+                  <label
+                    htmlFor="finder-load"
+                    className="block text-xs font-bold uppercase text-slate-600"
+                  >
                     Total Load
                   </label>
                   <div className="mt-1 flex gap-1.5">
@@ -603,7 +675,9 @@ export function App() {
                     <select
                       aria-label="Load unit"
                       value={finderLoadUnit}
-                      onChange={(e) => setFinderLoadUnit(e.target.value as "btuhr" | "cfh")}
+                      onChange={(e) =>
+                        setFinderLoadUnit(e.target.value as "btuhr" | "cfh")
+                      }
                       className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-2.5 text-base"
                     >
                       <option value="btuhr">BTU/hr</option>
@@ -614,18 +688,25 @@ export function App() {
               </div>
 
               <div className="mt-4 flex items-start gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#e8820c]" aria-hidden="true" />
+                <AlertTriangle
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#e8820c]"
+                  aria-hidden="true"
+                />
                 <p>{EGS_BRAND.referenceDisclaimer}</p>
               </div>
             </div>
 
             <div className="space-y-3">
               <p className="text-sm font-bold text-[#0a1f44]">
-                {finderResults.length} candidate {finderResults.length === 1 ? "model" : "models"} found (Norgas listed first)
+                {finderResults.length} candidate{" "}
+                {finderResults.length === 1 ? "model" : "models"} found (Norgas
+                listed first)
               </p>
               {finderResults.length === 0 ? (
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">
-                  No single model in the database matched that exact inlet/outlet/load combination. Try adjusting the inlet pressure or splitting into a two-stage setup.
+                  No single model in the database matched that exact
+                  inlet/outlet/load combination. Try adjusting the inlet
+                  pressure or splitting into a two-stage setup.
                 </div>
               ) : (
                 finderResults.map((cand) => {
@@ -636,14 +717,14 @@ export function App() {
                       className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div>
-                          <span className="text-xs font-bold uppercase text-[#e8820c]">
-                            {cand.model.brandName}
-                          </span>
-                          <h3 className="font-display text-lg font-bold text-[#0a1f44]">
-                            {cand.model.name}
-                          </h3>
-                          <p className="text-xs text-slate-600">{cand.headroomNote}</p>
+                        <div className="min-w-0 flex-1">
+                          <ModelIdentification
+                            model={cand.model}
+                            variant="crossref"
+                          />
+                          <p className="mt-2 text-xs text-slate-600">
+                            {cand.headroomNote}
+                          </p>
                         </div>
                         <button
                           type="button"
@@ -656,21 +737,38 @@ export function App() {
 
                       <div className="mt-3 grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-2">
                         <div className="rounded-xl bg-slate-50 p-3">
-                          <div className="font-bold uppercase text-slate-500">Matching Springs</div>
+                          <div className="font-bold uppercase text-slate-500">
+                            Matching Springs
+                          </div>
                           <ul className="mt-1 space-y-1">
                             {cand.matchingSprings.map((s, i) => (
-                              <li key={i} className="font-semibold text-slate-800">
-                                {s.color} ({s.range}){s.partNumber ? ` — ${s.partNumber}` : ""}
+                              <li
+                                key={i}
+                                className="font-semibold text-slate-800"
+                              >
+                                {s.color} ({s.range})
+                                {s.partNumber ? ` — ${s.partNumber}` : ""}
                               </li>
                             ))}
                           </ul>
                         </div>
                         <div className="rounded-xl bg-slate-50 p-3">
-                          <div className="font-bold uppercase text-slate-500">Valid Orifices at {finderInlet} psig</div>
+                          <div className="font-bold uppercase text-slate-500">
+                            Valid Orifices at {finderInlet} psig
+                          </div>
                           <p className="mt-1 font-semibold text-slate-800">
-                            {cand.validOrifices.map((o) => `${o.size} (max ${o.maxInletPsig} psi)`).join(", ")}
+                            {cand.validOrifices
+                              .map(
+                                (o) => `${o.size} (max ${o.maxInletPsig} psi)`,
+                              )
+                              .join(", ")}
                           </p>
                         </div>
+                      </div>
+
+                      <ModelPhoto model={cand.model} />
+                      <div className="mt-3 [&>a]:w-full sm:[&>a]:w-auto">
+                        <SeePhotos model={cand.model} />
                       </div>
 
                       {candNotes.length > 0 && (
@@ -696,11 +794,16 @@ export function App() {
                 Brand Cross-Reference
               </h2>
               <p className="mt-1 text-sm text-slate-600">
-                Pick the regulator on the job to find comparable models from other brands by function, gas type, pressure range, and capacity.
+                Pick the regulator on the job to find comparable models from
+                other brands by function, gas type, pressure range, and
+                capacity.
               </p>
 
               <div className="mt-4">
-                <label htmlFor="crossref-select" className="block text-xs font-bold uppercase text-slate-600">
+                <label
+                  htmlFor="crossref-select"
+                  className="block text-xs font-bold uppercase text-slate-600"
+                >
                   Existing / Reference Model
                 </label>
                 <select
@@ -722,9 +825,15 @@ export function App() {
               </div>
 
               <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#e8820c]" aria-hidden="true" />
+                <AlertTriangle
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#e8820c]"
+                  aria-hidden="true"
+                />
                 <p>
-                  <strong>Verify before substituting:</strong> Check thread/flange size, face-to-face dimensions, orifice inlet rating, vent size/limiter rules, and internal relief capacity against the manufacturer spec sheet.
+                  <strong>Verify before substituting:</strong> Check
+                  thread/flange size, face-to-face dimensions, orifice inlet
+                  rating, vent size/limiter rules, and internal relief capacity
+                  against the manufacturer spec sheet.
                 </p>
               </div>
             </div>
@@ -740,13 +849,8 @@ export function App() {
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <span className="text-xs font-bold uppercase text-[#e8820c]">
-                            {alt.brandName}
-                          </span>
-                          <h3 className="font-display text-lg font-bold text-[#0a1f44]">
-                            {alt.name}
-                          </h3>
+                        <div className="min-w-0 flex-1">
+                          <ModelIdentification model={alt} variant="crossref" />
                         </div>
                         <button
                           type="button"
@@ -756,9 +860,12 @@ export function App() {
                           View Specs
                         </button>
                       </div>
-                      <p className="mt-1.5 text-xs text-slate-700">{alt.capacitySummary}</p>
+                      <p className="mt-1.5 text-xs text-slate-700">
+                        {alt.capacitySummary}
+                      </p>
                       <p className="mt-1 text-xs text-slate-500">
-                        Inlet: {alt.inletPressureLabel} • Outlet: {alt.outletPressureLabel}
+                        Inlet: {alt.inletPressureLabel} • Outlet:{" "}
+                        {alt.outletPressureLabel}
                       </p>
                       <div className="mt-2.5 flex flex-wrap gap-1.5">
                         {reasons.map((r, i) => (
@@ -769,6 +876,13 @@ export function App() {
                             {r}
                           </span>
                         ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <ModelPhoto model={alt} />
+                      <div className="mt-3 [&>a]:w-full">
+                        <SeePhotos model={alt} />
                       </div>
                     </div>
 
@@ -794,7 +908,9 @@ export function App() {
                 Field Diagnosis &amp; Troubleshooting
               </h2>
               <p className="mt-1 text-sm text-slate-600">
-                Tap the symptom you&apos;re seeing on the manometer or at the regulator for likely causes, step-by-step field checks, and shared EGS Field Notes.
+                Tap the symptom you&apos;re seeing on the manometer or at the
+                regulator for likely causes, step-by-step field checks, and
+                shared EGS Field Notes.
               </p>
 
               <div className="mt-4 flex flex-wrap gap-2">
@@ -817,7 +933,9 @@ export function App() {
                       {noteCount > 0 && (
                         <span
                           className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
-                            active ? "bg-[#e8820c] text-white" : "bg-amber-200 text-amber-950"
+                            active
+                              ? "bg-[#e8820c] text-white"
+                              : "bg-amber-200 text-amber-950"
                           }`}
                         >
                           {noteCount}
@@ -837,11 +955,16 @@ export function App() {
               <h3 className="mt-2 font-display text-2xl font-bold text-[#0a1f44]">
                 {activeSymptom.title}
               </h3>
-              <p className="mt-1 text-sm text-slate-700">{activeSymptom.summary}</p>
+              <p className="mt-1 text-sm text-slate-700">
+                {activeSymptom.summary}
+              </p>
 
               {activeSymptom.safetyNote && (
                 <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm font-semibold text-red-900">
-                  <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" aria-hidden="true" />
+                  <AlertTriangle
+                    className="mt-0.5 h-5 w-5 shrink-0 text-red-600"
+                    aria-hidden="true"
+                  />
                   <p>{activeSymptom.safetyNote}</p>
                 </div>
               )}
@@ -890,7 +1013,8 @@ export function App() {
                 {EGS_BRAND.companyName} — {EGS_BRAND.location}
               </p>
               <p className="mt-0.5 text-slate-300">
-                {EGS_BRAND.appName} v{EGS_BRAND.version} • Gas Pressure Regulator Field Reference
+                {EGS_BRAND.appName} v{EGS_BRAND.version} • Gas Pressure
+                Regulator Field Reference
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-4 font-semibold">

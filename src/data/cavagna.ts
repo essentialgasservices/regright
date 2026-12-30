@@ -6,12 +6,11 @@ export const CAVAGNA_BRAND: BrandInfo = {
   shortName: "Cavagna",
   priority: 6,
   tagline: "Cavagna North America / Kosan propane first-stage and integral twin-stage regulators.",
-  catalogUrl: "https://www.cavagnagroup.com/lpg-tank-regulators/lpg-tank-regulators-tw/",
-  catalogLabel: "Cavagna Group LPG Tank Regulators",
+  catalogUrl: "https://cavagnana.com/wp-content/uploads/2021/10/Propane_Catalog_CNA_2022_5CA1419N_rev13.2_WEB.pdf",
+  catalogLabel: "Cavagna North America — Propane Catalog (PDF with Photos)",
 };
 
 const CAV_SRC = "https://cavagnana.com/wp-content/uploads/2021/10/Propane_Catalog_CNA_2022_5CA1419N_rev13.2_WEB.pdf";
-const CAV_CAT = "https://www.cavagnagroup.com/lpg-tank-regulators/lpg-tank-regulators-tw/";
 
 export const CAVAGNA_MODELS: RegulatorModel[] = [
   {
@@ -25,8 +24,6 @@ export const CAVAGNA_MODELS: RegulatorModel[] = [
     designType: "Direct-acting",
     gasTypes: ["LP"],
     stages: ["first-stage"],
-    svgFamily: "lp-first-stage",
-    svgAccent: "#dc2626",
     inletPressureLabel: "25 – 250 psig (rated flow at 25 psig inlet)",
     minInletPsig: 25,
     maxInletPsig: 250,
@@ -51,8 +48,8 @@ export const CAVAGNA_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "Cavagna North America Propane Catalog (5CA1419N)",
     sourceUrl: CAV_SRC,
-    catalogUrl: CAV_CAT,
-    catalogLabel: "Cavagna Group — LPG Regulator Photos & Catalog",
+    catalogUrl: "https://cavagnana.com/wp-content/uploads/2021/10/Propane_Catalog_CNA_2022_5CA1419N_rev13.2_WEB.pdf#page=8",
+    catalogLabel: "Cavagna North America — Propane Catalog (PDF with Photos)",
   },
   {
     id: "cavagna-988tw",
@@ -65,8 +62,6 @@ export const CAVAGNA_MODELS: RegulatorModel[] = [
     designType: "Two-stage integral",
     gasTypes: ["LP"],
     stages: ["twin-stage"],
-    svgFamily: "lp-twin-stage",
-    svgAccent: "#475569",
     inletPressureLabel: "25 – 250 psig tank pressure",
     minInletPsig: 25,
     maxInletPsig: 250,
@@ -93,8 +88,8 @@ export const CAVAGNA_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "Cavagna North America Propane Catalog (5CA1419N)",
     sourceUrl: CAV_SRC,
-    catalogUrl: CAV_CAT,
-    catalogLabel: "Cavagna Group — LPG Twin-Stage Photos & Catalog",
+    catalogUrl: "https://cavagnana.com/wp-content/uploads/2021/10/Propane_Catalog_CNA_2022_5CA1419N_rev13.2_WEB.pdf#page=14",
+    catalogLabel: "Cavagna North America — Propane Catalog (PDF with Photos)",
   },
   {
     id: "cavagna-998tw",
@@ -107,8 +102,6 @@ export const CAVAGNA_MODELS: RegulatorModel[] = [
     designType: "Two-stage integral",
     gasTypes: ["LP"],
     stages: ["twin-stage"],
-    svgFamily: "lp-twin-stage",
-    svgAccent: "#475569",
     inletPressureLabel: "25 – 250 psig tank pressure",
     minInletPsig: 25,
     maxInletPsig: 250,
@@ -132,7 +125,7 @@ export const CAVAGNA_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "Cavagna North America Propane Catalog (5CA1419N)",
     sourceUrl: CAV_SRC,
-    catalogUrl: CAV_CAT,
-    catalogLabel: "Cavagna Group — LPG Twin-Stage Photos & Catalog",
+    catalogUrl: "https://cavagnana.com/wp-content/uploads/2021/10/Propane_Catalog_CNA_2022_5CA1419N_rev13.2_WEB.pdf#page=14",
+    catalogLabel: "Cavagna North America — Propane Catalog (PDF with Photos)",
   },
 ];

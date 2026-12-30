@@ -6,8 +6,8 @@ export const ELSTER_BRAND: BrandInfo = {
   shortName: "Elster / AMCO",
   priority: 9,
   tagline: "Classic American Meter / Elster (now Honeywell) 1800 Series residential & commercial service regulators.",
-  catalogUrl: "https://nog.com.my/docu/Nog_Honeywellelster_1800B2SeriesPR.pdf",
-  catalogLabel: "Honeywell / Elster 1800B2 Series Bulletin",
+  catalogUrl: "https://process.honeywell.com/us/en/products/utilities/gas/gas-regulators/residential-medium-pressure-regulators/1800b2",
+  catalogLabel: "Honeywell / Elster — 1800B2 Series Photos & Product Page",
 };
 
 const ELSTER_SRC = "https://nog.com.my/docu/Nog_Honeywellelster_1800B2SeriesPR.pdf";
@@ -24,7 +24,6 @@ export const ELSTER_MODELS: RegulatorModel[] = [
     designType: "Direct-acting",
     gasTypes: ["NG", "LP"],
     stages: ["service", "line"],
-    svgFamily: "service-bell",
     inletPressureLabel: "1 – 125 psig (varies by orifice)",
     minInletPsig: 1,
     maxInletPsig: 125,
@@ -57,8 +56,8 @@ export const ELSTER_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "Honeywell / Elster 1800B2 Series Bulletin",
     sourceUrl: ELSTER_SRC,
-    catalogUrl: ELSTER_SRC,
-    catalogLabel: "Honeywell / Elster — 1800B2 Series PDF & Photos",
+    catalogUrl: "https://process.honeywell.com/us/en/products/utilities/gas/gas-regulators/residential-medium-pressure-regulators/1800b2",
+    catalogLabel: "Honeywell / Elster — 1800B2 Series Photos & Product Page",
   },
   {
     id: "elster-1833b2",
@@ -71,7 +70,6 @@ export const ELSTER_MODELS: RegulatorModel[] = [
     designType: "Direct-acting",
     gasTypes: ["NG", "LP"],
     stages: ["service"],
-    svgFamily: "service-bell",
     inletPressureLabel: "1 – 125 psig (varies by orifice)",
     minInletPsig: 1,
     maxInletPsig: 125,
@@ -101,7 +99,7 @@ export const ELSTER_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "Honeywell / Elster 1800B2 Series Bulletin",
     sourceUrl: ELSTER_SRC,
-    catalogUrl: ELSTER_SRC,
-    catalogLabel: "Honeywell / Elster — 1800B2 Series PDF & Photos",
+    catalogUrl: "https://process.honeywell.com/us/en/products/utilities/gas/gas-regulators/residential-medium-pressure-regulators/1800b2",
+    catalogLabel: "Honeywell / Elster — 1800B2 Series Photos & Product Page",
   },
 ];

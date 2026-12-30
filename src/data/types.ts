@@ -9,17 +9,6 @@ export type RegulatorStage =
   | "appliance"
   | "high-pressure";
 
-export type SvgFamily =
-  | "lever-line"
-  | "stf-appliance"
-  | "service-bell"
-  | "flanged-balanced"
-  | "lp-first-stage"
-  | "lp-second-stage"
-  | "lp-twin-stage"
-  | "high-pressure-627"
-  | "governor-opd";
-
 export interface SpringSpec {
   color: string;
   colorHex?: string;
@@ -53,11 +42,14 @@ export interface RegulatorModel {
   family: string;
   partNumbers: string[];
   summary: string;
-  designType: "Lever-acting" | "Direct-acting" | "Balanced-valve" | "Straight-Thru-Flow" | "Two-stage integral";
+  designType:
+    | "Lever-acting"
+    | "Direct-acting"
+    | "Balanced-valve"
+    | "Straight-Thru-Flow"
+    | "Two-stage integral";
   gasTypes: GasType[];
   stages: RegulatorStage[];
-  svgFamily: SvgFamily;
-  svgAccent?: string; // e.g., red bonnet for LP first stage, brown/green for second stage
   inletPressureLabel: string;
   minInletPsig: number;
   maxInletPsig: number;
@@ -80,6 +72,8 @@ export interface RegulatorModel {
   sourceUrl: string;
   catalogUrl: string;
   catalogLabel: string;
+  /** Local EGS photos stored in public/photos/<model-id>/; src is "/photos/<model-id>/<file>". */
+  photos?: { src: string; alt: string; caption?: string }[];
 }
 
 export interface BrandInfo {
@@ -96,7 +90,12 @@ export interface DiagnosisSymptom {
   id: string;
   title: string;
   shortTitle: string;
-  category: "Pressure" | "Vent & Relief" | "Flow & Sizing" | "Propane / Cold" | "Noise & Stability";
+  category:
+    | "Pressure"
+    | "Vent & Relief"
+    | "Flow & Sizing"
+    | "Propane / Cold"
+    | "Noise & Stability";
   summary: string;
   likelyCauses: string[];
   fieldChecks: string[];

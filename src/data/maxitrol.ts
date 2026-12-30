@@ -13,7 +13,6 @@ export const MAXITROL_BRAND: BrandInfo = {
 const M325_SRC = "https://www.maxitrol.com/wp-content/uploads/wpfd/preview_files/325-Lever-Acting-Design-NA(9a4400501febb2a95e79248486a5f6d3).pdf";
 const M325_CAT = "https://www.maxitrol.com/325-series-lever-acting-design/";
 const MRV_SRC = "https://www.maxitrol.com/wp-content/uploads/wpfd/preview_files/RV-STF-Design-NA(0ebcc77dc72360d0eb8e9504c78d38bd).pdf";
-const MSPR_CAT = "https://www.maxitrol.com/kits-springs/";
 
 export const MAXITROL_MODELS: RegulatorModel[] = [
   {
@@ -27,7 +26,6 @@ export const MAXITROL_MODELS: RegulatorModel[] = [
     designType: "Lever-acting",
     gasTypes: ["NG", "LP"],
     stages: ["line", "appliance"],
-    svgFamily: "lever-line",
     inletPressureLabel: "2 or 5 psig CSA (10 psig Maxitrol tested; 2 psi LP / 5 psi NG w/ 12A09 VL)",
     minInletPsig: 0.5,
     maxInletPsig: 10,
@@ -79,7 +77,6 @@ export const MAXITROL_MODELS: RegulatorModel[] = [
     designType: "Lever-acting",
     gasTypes: ["NG", "LP"],
     stages: ["line", "appliance"],
-    svgFamily: "lever-line",
     inletPressureLabel: "2 or 5 psig CSA (10 psig Maxitrol tested; 2 psi LP / 5 psi NG w/ 12A39 VL)",
     minInletPsig: 0.5,
     maxInletPsig: 10,
@@ -130,7 +127,6 @@ export const MAXITROL_MODELS: RegulatorModel[] = [
     designType: "Lever-acting",
     gasTypes: ["NG", "LP"],
     stages: ["line"],
-    svgFamily: "lever-line",
     inletPressureLabel: "2 psig CSA (5 psig w/ OPD; 10 psig Maxitrol tested)",
     minInletPsig: 0.5,
     maxInletPsig: 10,
@@ -176,7 +172,6 @@ export const MAXITROL_MODELS: RegulatorModel[] = [
     designType: "Lever-acting",
     gasTypes: ["NG", "LP"],
     stages: ["line"],
-    svgFamily: "lever-line",
     inletPressureLabel: "2 psig CSA (5 psig w/ OPD; 10 psig Maxitrol tested)",
     minInletPsig: 0.5,
     maxInletPsig: 10,
@@ -222,7 +217,6 @@ export const MAXITROL_MODELS: RegulatorModel[] = [
     designType: "Lever-acting",
     gasTypes: ["NG", "LP"],
     stages: ["line"],
-    svgFamily: "lever-line",
     inletPressureLabel: "2 psig CSA (5 psig w/ OPD; 10 psig Maxitrol tested)",
     minInletPsig: 0.5,
     maxInletPsig: 10,
@@ -268,7 +262,6 @@ export const MAXITROL_MODELS: RegulatorModel[] = [
     designType: "Straight-Thru-Flow",
     gasTypes: ["NG", "LP"],
     stages: ["appliance"],
-    svgFamily: "stf-appliance",
     inletPressureLabel: "0.5 psig CSA max (1 psig Maxitrol tested)",
     minInletPsig: 0.25,
     maxInletPsig: 1,
@@ -297,8 +290,8 @@ export const MAXITROL_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "Maxitrol RV-STF Design (NA) & Spring Selection Chart",
     sourceUrl: MRV_SRC,
-    catalogUrl: MSPR_CAT,
-    catalogLabel: "Maxitrol — Kits, Springs & Product Catalog",
+    catalogUrl: "https://www.maxitrol.com/rv-stf/",
+    catalogLabel: "Maxitrol — RV Straight-Thru-Flow Photos & Catalog",
   },
   {
     id: "maxitrol-rv61-rv81",
@@ -311,7 +304,6 @@ export const MAXITROL_MODELS: RegulatorModel[] = [
     designType: "Straight-Thru-Flow",
     gasTypes: ["NG", "LP"],
     stages: ["appliance"],
-    svgFamily: "stf-appliance",
     inletPressureLabel: "0.5 psig CSA max (1 psig Maxitrol tested)",
     minInletPsig: 0.25,
     maxInletPsig: 1,
@@ -340,7 +332,7 @@ export const MAXITROL_MODELS: RegulatorModel[] = [
     ],
     sourceLabel: "Maxitrol RV-STF Design (NA) & Spring Selection Chart",
     sourceUrl: MRV_SRC,
-    catalogUrl: MSPR_CAT,
-    catalogLabel: "Maxitrol — Kits, Springs & Product Catalog",
+    catalogUrl: "https://www.maxitrol.com/rv-stf/",
+    catalogLabel: "Maxitrol — RV Straight-Thru-Flow Photos & Catalog",
   },
 ];
